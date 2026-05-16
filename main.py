@@ -1,4 +1,5 @@
-# Clase padre
+# Clase persona
+
 class Persona:
     def __init__(self, nombre, edad):
         self.nombre = nombre
@@ -9,13 +10,15 @@ class Persona:
         print("Edad:", self.edad)
 
 
-# Clase hija que hereda de Persona
+# Clase estudiabte
+
 class Estudiante(Persona):
     def __init__(self, nombre, edad, carrera):
         # Se usa el constructor de la clase padre
         super().__init__(nombre, edad)
 
         # Encapsulamiento
+
         self.__carrera = carrera
         self.__notas = []
 
@@ -28,18 +31,21 @@ class Estudiante(Persona):
         self.__carrera = carrera
 
     # Método para agregar notas
+
     def agregar_nota(self, nota):
         if nota < 0 or nota > 5:
             raise ValueError("La nota debe estar entre 0 y 5")
         self.__notas.append(nota)
 
     # Método para calcular promedio
+
     def calcular_promedio(self):
         if len(self.__notas) == 0:
             return 0
         return sum(self.__notas) / len(self.__notas)
 
     # Polimorfismo: se sobreescribe el método
+    
     def mostrar_info(self):
         super().mostrar_info()
         print("Carrera:", self.__carrera)
